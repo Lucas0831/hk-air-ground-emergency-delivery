@@ -9,6 +9,31 @@
 
 ---
 
+## 快速开始（直接获取图与表格）
+
+**方式一：无需安装任何软件，直接拿结果（推荐）**
+1. **网页直接看**：点击 [docs/paper_writing_pack.md](docs/paper_writing_pack.md) 直接复制论文表格；或点击下方表格中的链接在线查看高清图与数据。
+2. **一键下载到本地**：点击本页面右上角绿色 **`<> Code`** 按钮 → 选择 **`Download ZIP`** → 解压到电脑：
+   - 所有实验高清图与 Excel 可直接打开的 `.csv` 数据表在 **`results/`** 文件夹内；
+   - 地图底图成果（`study_mnr_*.png`）在**解压根目录**；
+   - 论文写作汇总文档在 **`docs/paper_writing_pack.md`**。
+
+<details>
+<summary><b>方式二：在本地重新运行实验代码（可选，适合开发者）</b></summary>
+
+先安装 [`uv`](https://docs.astral.sh/uv/)，在项目根目录运行：
+
+```bash
+uv sync
+.venv/Scripts/python.exe scripts/run_exp1_scip_validation.py       # 实验 1：SCIP vs 改进 NSGA-II (n=6)
+.venv/Scripts/python.exe scripts/run_exp2_ablation_and_moea.py     # 实验 2：消融与 MOEA 对比 (450 轮)
+.venv/Scripts/python.exe scripts/run_exp3_collaborative_and_vo.py  # 实验 3：协同效能与 A*+VO 仿真
+```
+
+</details>
+
+---
+
 ## 实验与核心成果一览
 
 | 实验 | 规模与设置 | 核心量化成果 | 结果文件与图件 |
@@ -26,19 +51,6 @@
 | ![医疗可达性与需求紧迫度](study_mnr_fig3_access_urgency.png) | ![n=21 空地协同路径](results/exp3_collaborative_and_vo/exp3_mnr_collaborative_routes_n21.png) |
 | **算法消融与 MOEA 横向对比（表 4 / 表 5）** | **6 种配送模式综合效能对比（图 5）** |
 | ![算法消融与对比](results/exp2_ablation_and_moea/exp2_ablation_and_moea_plots.png) | ![配送模式对比](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) |
-
----
-
-## 快速复现
-
-环境由 [`uv`](https://docs.astral.sh/uv/) 管理：
-
-```bash
-uv sync
-.venv/Scripts/python.exe scripts/run_exp1_scip_validation.py       # 实验 1：SCIP vs 改进 NSGA-II (n=6)
-.venv/Scripts/python.exe scripts/run_exp2_ablation_and_moea.py     # 实验 2：消融与 MOEA 对比 (450 轮)
-.venv/Scripts/python.exe scripts/run_exp3_collaborative_and_vo.py  # 实验 3：协同效能与 A*+VO 仿真
-```
 
 ---
 
