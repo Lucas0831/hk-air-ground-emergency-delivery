@@ -12,6 +12,8 @@
 
 ```text
 .
+├── docs/
+│   └── paper_writing_pack.md        # 论文写作素材总表（章节映射、参数表、实验数据表、合规图件与讨论亮点）
 ├── src/air_ground/
 │   ├── data_loader.py               # 香港 2020 七区场景数据与 OD 矩阵加载器
 │   ├── model_core.py                # 空地协同三目标评价模型（式 1–11）、任务段编码修复、IGD/GD/HV/SP
@@ -69,6 +71,15 @@ uv sync
 # 实验 3：n=7, 14, 21 × 25 次 6 种配送模式与 A*+VO 动态避障评估
 .venv/Scripts/python.exe scripts/run_exp3_collaborative_and_vo.py
 ```
+
+## 论文写作素材总表
+
+撰写论文时可直接查阅 **[docs/paper_writing_pack.md](docs/paper_writing_pack.md)**，内含：
+- **章节 → 图表/数据一一对应导航**（第 2–5 章）；
+- **研究区 8 指标熵权表**与**香港 2020 物理/经济/算法参数依据表**；
+- **实验一至三可直接入稿的排版汇总表**（含双侧配对 Wilcoxon 符号秩检验 $p$ 值及表 4/5/6 对应数据）；
+- **8 张现成图件清单与自然资源部标准底图审图合规核查**；
+- **4 条可直接用于结果分析与讨论的核心亮点结论**。
 
 ## 核心实验结果摘要
 
