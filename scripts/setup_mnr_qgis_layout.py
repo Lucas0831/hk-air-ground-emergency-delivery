@@ -271,7 +271,7 @@ if l_acc is not None:
     l_acc.triggerRepaint()
 
 # ------------------------------------------------------------------
-# Layout 2: fig_accessibility_and_urgency (297 x 165 mm, Paper Fig. 3)
+# Layout 2: fig_accessibility_and_urgency (297 x 165 mm)
 # (a) 可达性分析结果  (b) 医疗物资需求紧迫性等级 — over MNR GS(2019)4342号
 # ------------------------------------------------------------------
 old2 = lm.layoutByName("fig_accessibility_and_urgency")

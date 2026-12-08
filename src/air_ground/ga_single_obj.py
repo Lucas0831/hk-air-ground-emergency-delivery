@@ -41,7 +41,7 @@ def _obj_val(ev: EvaluationResult, target: str) -> float:
 def run_single_ga(inst: ProblemInstance, cfg: Optional[SingleGAConfig] = None) -> Individual:
     """Single-objective GA sharing encoding, crossover, and standard mutation (Section 3.4.4(1)).
 
-    Differences from Improved NSGA-II (strictly per paper Page 12):
+    Differences from Improved NSGA-II:
     - Single scalar fitness (time / cost / urgency)
     - Binary tournament selection
     - Elitism preserves only the current best solution

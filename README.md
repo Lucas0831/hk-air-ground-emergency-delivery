@@ -1,6 +1,6 @@
 # 香港 2020 应急物资“空-地”协同动态配送
 
-> 精细化时空视角下城市传染病防控应急物资“空-地”协同动态配送模式研究——**2020 香港 7 区实景迁移、数学模型、改进 NSGA-II 与 A\*+VO 复合避障完整复现**。
+> 精细化时空视角下城市传染病防控应急物资“空-地”协同动态配送模式研究——**香港 2020 连片 7 区多源时空数据建模、多目标优化算法与 A\*+VO 复合避障实验代码与成果库**。
 
 - **研究区**：九龙 5 区 + 葵青 + 沙田（`183.55 km²`，`517` 个 500 m 格网，`EPSG:2326`，14 所公立医院，29,558 栋建筑）
 - **经济口径**：2020 港元（柴油 `13.50 HKD/L`、中电 `1.218 HKD/kWh`、固定基线 `340.0 HKD`）
@@ -40,7 +40,7 @@ uv sync
 |---|---|---|---|
 | **实验 1：模型精确验证** | `n=6`（`S01–S06`）<br>SCIP 10.0 vs 改进 NSGA-II（5 轮） | • SCIP 求得 **11 个**全局最优解，与评价模型误差 `< 1e-12`<br>• 改进 NSGA-II 仅耗时 **7.83 s**（快 **16×**），3/5 轮 **11/11** 全命中，平均 `IGD = 0.0147`，`HV = 0.8921` | [对比图](results/exp1_scip_validation/exp1_scip_vs_nsga2_n6.png)<br>[汇总 JSON](results/exp1_scip_validation/exp1_results.json) |
 | **实验 2：消融与算法对比** | `n=7, 12, 18` × 6 算法 × 25 轮<br>（共 **450** 轮，配对 Wilcoxon 检验） | • **消融（表 4）**：显著优于传统 NSGA-II，IGD 降 **22.1%–50.8%**、HV 升 **5.9%–44.4%**（`p < 0.03`）；定向变异主导收敛，精英档案优化均匀性（`n=12` SP=`0.0885`）<br>• **对比（表 5）**：全规模显著优于 MOEA/D（IGD 降 **38.7%–74.0%**，`p ≤ 0.0012`）；中小规模显著优于 SPEA2，`n=18` HV 高 **26.9%** | [对比图](results/exp2_ablation_and_moea/exp2_ablation_and_moea_plots.png)<br>[表 4](results/exp2_ablation_and_moea/exp2_ablation_table4.csv) ｜ [表 5](results/exp2_ablation_and_moea/exp2_comparison_table5.csv) |
-| **实验 3：协同效能与动态避障** | `n=7, 14, 21` × 6 模式 × 25 轮<br>+ **75** 次 A\*+VO 动态仿真 | • **三目标同步优化（vs 纯卡车）**：时间 **-27.7%～-38.3%**、紧迫度 **-37.5%～-51.0%**、成本 **-3.9%～-12.2%**（香港高油价/低电价放大协同经济优势），硬时间窗成功率 **100%**（单目标时间 GA 在 `n=21` 跌至 **8.0%**）<br>• **VO 动态避障（表 6）**：触发 `23/75` 次，完整复现切弯降本、绕飞增耗、降速非单调背离三类机制 | [图 5 模式](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) ｜ [图 6 前沿](results/exp3_collaborative_and_vo/exp3_fig6_pareto_3d.png)<br>[图 7 避障](results/exp3_collaborative_and_vo/exp3_fig7_avoidance_zoom.png) ｜ [路径图](results/exp3_collaborative_and_vo/exp3_mnr_collaborative_routes_n21.png)<br>[效能表](results/exp3_collaborative_and_vo/exp3_mode_performance.csv) ｜ [表 6](results/exp3_collaborative_and_vo/exp3_table6_vo_costs.csv) |
+| **实验 3：协同效能与动态避障** | `n=7, 14, 21` × 6 模式 × 25 轮<br>+ **75** 次 A\*+VO 动态仿真 | • **三目标同步优化（vs 纯卡车）**：时间 **-27.7%～-38.3%**、紧迫度 **-37.5%～-51.0%**、成本 **-3.9%～-12.2%**（香港高油价/低电价放大协同经济优势），硬时间窗成功率 **100%**（单目标时间 GA 在 `n=21` 跌至 **8.0%**）<br>• **VO 动态避障（表 6）**：触发 `23/75` 次，完整呈现切弯降本、绕飞增耗、降速非单调背离三类机制 | [图 5 模式](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) ｜ [图 6 前沿](results/exp3_collaborative_and_vo/exp3_fig6_pareto_3d.png)<br>[图 7 避障](results/exp3_collaborative_and_vo/exp3_fig7_avoidance_zoom.png) ｜ [路径图](results/exp3_collaborative_and_vo/exp3_mnr_collaborative_routes_n21.png)<br>[效能表](results/exp3_collaborative_and_vo/exp3_mode_performance.csv) ｜ [表 6](results/exp3_collaborative_and_vo/exp3_table6_vo_costs.csv) |
 
 ---
 

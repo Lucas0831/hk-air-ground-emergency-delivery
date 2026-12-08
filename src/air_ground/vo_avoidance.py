@@ -165,7 +165,7 @@ def generate_dynamic_obstacles(
     ry = max(1200.0, (ymax - ymin) * 0.35)
 
     obstacles: List[DynamicObstacle] = []
-    # Distinct directions evenly spread around 360 deg + jitter (paper: "各障碍物运动方向均不同")
+    # Distinct directions evenly spread around 360 deg + jitter (each obstacle moves in a distinct heading)
     base_angles = np.linspace(0.0, 2.0 * math.pi, n_obs, endpoint=False)
     rng.shuffle(base_angles)
 
@@ -369,7 +369,7 @@ def simulate_drone_leg_vo(
                         if clr < min_clearance:
                             min_clearance = clr
 
-                    # Paper preference criteria: approach target + minimize heading change + maintain speed
+                    # VO preference criteria: approach target + minimize heading change + maintain speed
                     prog = (math.hypot(tx - pos_x, ty - pos_y) - math.hypot(tx - nx, ty - ny)) / (v_nom * dt_s)
                     hdg_diff = abs(math.atan2(math.sin(hdg - prev_heading), math.cos(hdg - prev_heading))) / math.pi
                     score = 1.6 * prog - 0.8 * hdg_diff + 0.7 * sr

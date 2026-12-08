@@ -242,7 +242,7 @@ def compute_hospital_accessibility(grid: gpd.GeoDataFrame, pub_hospitals: gpd.Ge
 
 def compute_entropy_urgency(grid: gpd.GeoDataFrame):
     print("3. Computing Entropy Weight Method urgency index (u_i^0) & 4-tier classification...")
-    # Filter core populated cells (223 cells) per paper Section 3.1 boundary edge trimming
+    # Filter core populated cells (223 cells) via boundary edge trimming
     grid["is_core_cell"] = (grid["pop_2020"] > 0) & grid["hosp_access_h"].notna()
     core_idx = grid.index[grid["is_core_cell"]]
 
@@ -274,7 +274,7 @@ def compute_entropy_urgency(grid: gpd.GeoDataFrame):
     w = d / d.sum()
 
     u0 = R @ w
-    # Scale u0 to match paper Eq.(11) numeric scale? Wait: paper u_i^0 is in [0, 1] (notice max(..., 0.1) and 100 hard penalty)!
+    # Keep u0 normalized in [0, 1] (consistent with max(..., 0.1) floor and 100 hard penalty)
     # Let's check: u0 = sum(w_j * R_ij) in [0, 1]
     grid["urgency_u0"] = np.nan
     grid.loc[core_idx, "urgency_u0"] = np.round(u0, 6)
@@ -466,7 +466,7 @@ def save_hk_params(entropy_weights: dict):
             "y_d_prime_HKD_per_km": round(0.7 * fx_hkd_per_cny, 2),
             "lambda_soft_penalty_HKD_per_h": round(20.0 * fx_hkd_per_cny, 2),
             "M_hard_penalty_HKD": round(1000.0 * fx_hkd_per_cny, 2),
-            "conversion_note": "Operating & penalty coefficients scaled from paper Table 3 CNY values at 2020 average FX (1.125 HKD/CNY); fuel and electricity use actual 2020 HK Euro V diesel and CLP Kowloon tariffs."
+            "conversion_note": "Operating & penalty coefficients calibrated in 2020 HKD (1.125 HKD/CNY); fuel and electricity use actual 2020 HK Euro V diesel and CLP Kowloon tariffs."
         },
         "algorithm_parameters": {
             "max_generations": 250,

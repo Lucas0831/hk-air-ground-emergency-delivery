@@ -170,7 +170,7 @@ def evaluate_solution(
     allow_drone: bool = True,
     dynamic_override: Optional[Dict[Tuple[int, int, int], Tuple[float, float, float, float]]] = None,
 ) -> EvaluationResult:
-    """Evaluate a (repaired) Chromosome strictly following Paper Eq. (1)-(11).
+    """Evaluate a (repaired) Chromosome using the 3-objective collaborative delivery model Eq. (1)-(11).
 
     Args:
         chrom: Chromosome to evaluate.
