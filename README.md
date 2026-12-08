@@ -5,7 +5,7 @@
 - **研究区**：九龙 5 区 + 葵青 + 沙田（`183.55 km²`，`517` 个 500 m 格网，`EPSG:2326`，14 所公立医院，29,558 栋建筑）
 - **经济口径**：2020 港元（柴油 `13.50 HKD/L`、中电 `1.218 HKD/kWh`、固定基线 `340.0 HKD`）
 - **地图合规**：自然资源部标准地图 `GS(2019)4342号` / `GS(2019)4343号`，边界零修改，一律线划比例尺
-- **写论文直达**：👉 **[论文写作素材总表（章节映射 / 参数表 / 实验表 / 合规图件）](docs/paper_writing_pack.md)** ｜ [场景参数依据](data/processed/study_scenario_parameters_and_rationale.md)
+- **写论文直达**：👉 **[论文写作素材总表（章节映射 / 参数表 / 实验表 / 合规图件）](docs/paper_writing_pack.md)** ｜ [与原论文差异与修改汇总](docs/hk_2020_modifications_and_comparison.md) ｜ [场景参数依据](data/processed/study_scenario_parameters_and_rationale.md)
 
 ---
 
@@ -16,7 +16,7 @@
 2. **一键下载到本地**：点击本页面右上角绿色 **`<> Code`** 按钮 → 选择 **`Download ZIP`** → 解压到电脑：
    - 所有实验高清图与 Excel 可直接打开的 `.csv` 数据表在 **`results/`** 文件夹内；
    - 地图底图成果（`study_mnr_*.png`）在**解压根目录**；
-   - 论文写作汇总文档在 **`docs/paper_writing_pack.md`**。
+   - 论文写作汇总文档在 **`docs/paper_writing_pack.md`**，与原论文的修改对照汇总在 **`docs/hk_2020_modifications_and_comparison.md`**。
 
 <details>
 <summary><b>方式二：在本地重新运行实验代码（可选，适合开发者）</b></summary>
@@ -56,7 +56,7 @@ uv sync
 
 ## 目录速览
 
-- `docs/` — [论文写作素材总表](docs/paper_writing_pack.md)
+- `docs/` — [论文写作素材总表](docs/paper_writing_pack.md)、[与原论文差异与修改汇总](docs/hk_2020_modifications_and_comparison.md)
 - `src/air_ground/` — 核心模型、改进 NSGA-II、SCIP 求解器、MOEA/D・SPEA2・单目标 GA、A\*+VO 动态避障
 - `scripts/` — 七区 GIS 数据管线、标准底图配准与 QGIS 出图、实验 1–3 一键运行脚本
 - `data/processed/` — [场景参数依据](data/processed/study_scenario_parameters_and_rationale.md)、模型配置 JSON、需求点/医院/栅格 GeoJSON、卡车与无人机 OD 矩阵（大体积原始数据已 `.gitignore`）
