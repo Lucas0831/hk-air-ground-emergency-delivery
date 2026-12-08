@@ -44,13 +44,13 @@ uv sync
 
 ---
 
-## 核心成果图览
+## 期刊精修图件一览（300 DPI）
 
-| 医疗可达性与需求紧迫度（标准底图） | `n=21` 空-地协同路径（标准底图） |
+| 图 3：医疗可达性与需求紧迫性空间格局（标准底图） | 图 5：不同规模下各配送模式综合效能对比 |
 | :---: | :---: |
-| ![医疗可达性与需求紧迫度](study_mnr_fig3_access_urgency.png) | ![n=21 空地协同路径](results/exp3_collaborative_and_vo/exp3_mnr_collaborative_routes_n21.png) |
-| **算法消融与 MOEA 横向对比（表 4 / 表 5）** | **6 种配送模式综合效能对比（图 5）** |
-| ![算法消融与对比](results/exp2_ablation_and_moea/exp2_ablation_and_moea_plots.png) | ![配送模式对比](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) |
+| ![图 3 医疗可达性与需求紧迫度](study_mnr_fig3_access_urgency.png) | ![图 5 配送模式对比](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) |
+| **图 6：三维目标空间帕累托前沿对比** | **图 7：无人机静态与动态避障路径规划结果** |
+| ![图 6 三维帕累托前沿](results/exp3_collaborative_and_vo/exp3_fig6_pareto_3d.png) | ![图 7 静态与动态避障](results/exp3_collaborative_and_vo/exp3_fig7_avoidance_zoom.png) |
 
 ---
 
