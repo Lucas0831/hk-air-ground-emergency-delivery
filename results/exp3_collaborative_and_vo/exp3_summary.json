@@ -1,0 +1,317 @@
+{
+  "total_elapsed_s": 556.51,
+  "scales": [
+    7,
+    14,
+    21
+  ],
+  "n_runs": 25,
+  "mode_performance": [
+    {
+      "scale": "n=7",
+      "mode": "纯卡车",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.2784,
+      "sd_time_h": 0.0,
+      "mean_cost_hkd": 474.62,
+      "sd_cost_hkd": 0.0,
+      "mean_urgency": 5.0683,
+      "sd_urgency": 0.0,
+      "mean_truck_km": 49.03,
+      "mean_drone_km": 0.0
+    },
+    {
+      "scale": "n=7",
+      "mode": "协同+静态避障",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 0.8597,
+      "sd_time_h": 0.0189,
+      "mean_cost_hkd": 416.77,
+      "sd_cost_hkd": 1.34,
+      "mean_urgency": 2.4855,
+      "sd_urgency": 0.0298,
+      "mean_truck_km": 16.31,
+      "mean_drone_km": 38.69
+    },
+    {
+      "scale": "n=7",
+      "mode": "协同+复合避障",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 0.8595,
+      "sd_time_h": 0.0188,
+      "mean_cost_hkd": 416.76,
+      "sd_cost_hkd": 1.34,
+      "mean_urgency": 2.485,
+      "sd_urgency": 0.03,
+      "mean_truck_km": 16.31,
+      "mean_drone_km": 38.68
+    },
+    {
+      "scale": "n=7",
+      "mode": "单目标GA(时间)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 0.7144,
+      "sd_time_h": 0.0,
+      "mean_cost_hkd": 429.88,
+      "sd_cost_hkd": 0.41,
+      "mean_urgency": 2.5121,
+      "sd_urgency": 0.0834,
+      "mean_truck_km": 23.04,
+      "mean_drone_km": 32.15
+    },
+    {
+      "scale": "n=7",
+      "mode": "单目标GA(成本)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 0.9446,
+      "sd_time_h": 0.0721,
+      "mean_cost_hkd": 411.73,
+      "sd_cost_hkd": 2.57,
+      "mean_urgency": 3.3365,
+      "sd_urgency": 0.5419,
+      "mean_truck_km": 13.92,
+      "mean_drone_km": 40.69
+    },
+    {
+      "scale": "n=7",
+      "mode": "单目标GA(紧迫度)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 0.8003,
+      "sd_time_h": 0.0496,
+      "mean_cost_hkd": 434.97,
+      "sd_cost_hkd": 3.15,
+      "mean_urgency": 2.2311,
+      "sd_urgency": 0.0347,
+      "mean_truck_km": 25.93,
+      "mean_drone_km": 29.28
+    },
+    {
+      "scale": "n=14",
+      "mode": "纯卡车",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.7627,
+      "sd_time_h": 0.0,
+      "mean_cost_hkd": 509.05,
+      "sd_cost_hkd": 0.0,
+      "mean_urgency": 12.0837,
+      "sd_urgency": 0.0,
+      "mean_truck_km": 61.14,
+      "mean_drone_km": 0.0
+    },
+    {
+      "scale": "n=14",
+      "mode": "协同+静态避障",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.0883,
+      "sd_time_h": 0.0426,
+      "mean_cost_hkd": 454.83,
+      "sd_cost_hkd": 2.19,
+      "mean_urgency": 7.2509,
+      "sd_urgency": 0.489,
+      "mean_truck_km": 28.48,
+      "mean_drone_km": 43.05
+    },
+    {
+      "scale": "n=14",
+      "mode": "协同+复合避障",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.0952,
+      "sd_time_h": 0.0538,
+      "mean_cost_hkd": 455.06,
+      "sd_cost_hkd": 2.54,
+      "mean_urgency": 7.3314,
+      "sd_urgency": 0.6046,
+      "mean_truck_km": 28.48,
+      "mean_drone_km": 43.32
+    },
+    {
+      "scale": "n=14",
+      "mode": "单目标GA(时间)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.1741,
+      "sd_time_h": 0.0539,
+      "mean_cost_hkd": 477.12,
+      "sd_cost_hkd": 7.28,
+      "mean_urgency": 10.4306,
+      "sd_urgency": 1.3196,
+      "mean_truck_km": 36.85,
+      "mean_drone_km": 40.83
+    },
+    {
+      "scale": "n=14",
+      "mode": "单目标GA(成本)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.3616,
+      "sd_time_h": 0.1352,
+      "mean_cost_hkd": 468.45,
+      "sd_cost_hkd": 7.89,
+      "mean_urgency": 11.6064,
+      "sd_urgency": 1.9838,
+      "mean_truck_km": 36.61,
+      "mean_drone_km": 31.32
+    },
+    {
+      "scale": "n=14",
+      "mode": "单目标GA(紧迫度)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.4029,
+      "sd_time_h": 0.1147,
+      "mean_cost_hkd": 497.43,
+      "sd_cost_hkd": 12.78,
+      "mean_urgency": 8.7008,
+      "sd_urgency": 0.5165,
+      "mean_truck_km": 46.46,
+      "mean_drone_km": 35.07
+    },
+    {
+      "scale": "n=21",
+      "mode": "纯卡车",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 2.0847,
+      "sd_time_h": 0.0,
+      "mean_cost_hkd": 533.12,
+      "sd_cost_hkd": 0.0,
+      "mean_urgency": 24.1259,
+      "sd_urgency": 0.0,
+      "mean_truck_km": 66.96,
+      "mean_drone_km": 0.0
+    },
+    {
+      "scale": "n=21",
+      "mode": "协同+静态避障",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.5075,
+      "sd_time_h": 0.0693,
+      "mean_cost_hkd": 512.45,
+      "sd_cost_hkd": 6.67,
+      "mean_urgency": 15.0805,
+      "sd_urgency": 0.8791,
+      "mean_truck_km": 45.73,
+      "mean_drone_km": 54.1
+    },
+    {
+      "scale": "n=21",
+      "mode": "协同+复合避障",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 1.5075,
+      "sd_time_h": 0.0693,
+      "mean_cost_hkd": 512.44,
+      "sd_cost_hkd": 6.67,
+      "mean_urgency": 15.0805,
+      "sd_urgency": 0.8794,
+      "mean_truck_km": 45.73,
+      "mean_drone_km": 54.09
+    },
+    {
+      "scale": "n=21",
+      "mode": "单目标GA(时间)",
+      "success_rate_pct": 8.0,
+      "mean_time_h": 1.9613,
+      "sd_time_h": 0.1349,
+      "mean_cost_hkd": 565.06,
+      "sd_cost_hkd": 10.33,
+      "mean_urgency": 24.0205,
+      "sd_urgency": 2.223,
+      "mean_truck_km": 67.83,
+      "mean_drone_km": 36.8
+    },
+    {
+      "scale": "n=21",
+      "mode": "单目标GA(成本)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 2.1711,
+      "sd_time_h": 0.1379,
+      "mean_cost_hkd": 572.25,
+      "sd_cost_hkd": 16.9,
+      "mean_urgency": 26.7081,
+      "sd_urgency": 3.9031,
+      "mean_truck_km": 70.84,
+      "mean_drone_km": 32.09
+    },
+    {
+      "scale": "n=21",
+      "mode": "单目标GA(紧迫度)",
+      "success_rate_pct": 100.0,
+      "mean_time_h": 2.1964,
+      "sd_time_h": 0.1543,
+      "mean_cost_hkd": 588.93,
+      "sd_cost_hkd": 20.06,
+      "mean_urgency": 23.5448,
+      "sd_urgency": 2.9787,
+      "mean_truck_km": 74.08,
+      "mean_drone_km": 46.18
+    }
+  ],
+  "vo_triggered_total_runs": 23,
+  "n21_best_route_summary": {
+    "seed": 2028,
+    "f1_time_h": 1.3993,
+    "f2_cost_hkd": 515.01,
+    "f3_urgency": 14.0341,
+    "truck_dist_km": 46.13,
+    "drone_dist_km": 54.86,
+    "drone_sorties": [
+      [
+        "DEPOT",
+        "S18",
+        "S04"
+      ],
+      [
+        "S04",
+        "S19",
+        "S09"
+      ],
+      [
+        "S09",
+        "S08",
+        "S11"
+      ],
+      [
+        "S11",
+        "S01",
+        "S10"
+      ],
+      [
+        "S03",
+        "S07",
+        "S21"
+      ],
+      [
+        "S21",
+        "S06",
+        "S17"
+      ],
+      [
+        "S17",
+        "S20",
+        "S05"
+      ],
+      [
+        "S05",
+        "S13",
+        "S16"
+      ],
+      [
+        "S16",
+        "S02",
+        "DEPOT"
+      ]
+    ],
+    "truck_route": [
+      "DEPOT",
+      "S04",
+      "S09",
+      "S11",
+      "S10",
+      "S03",
+      "S15",
+      "S12",
+      "S21",
+      "S17",
+      "S14",
+      "S05",
+      "S16",
+      "DEPOT"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "scenario": "HK 2020 7-District n=6 (S01-S06)",
+  "scip_exact_count": 11,
+  "scip_total_elapsed_s": 125.41,
+  "scip_vs_eval_max_diff": {
+    "time_h": 2.4213964167074664e-13,
+    "cost_hkd": 1.1368683772161603e-13,
+    "urgency": 6.199485369506874e-13
+  },
+  "nsga2_5runs_elapsed_s": 39.15,
+  "nsga2_runs": [
+    {
+      "seed": 2020,
+      "n_solutions": 21,
+      "elapsed_s": 7.78,
+      "igd_norm": 0.026301,
+      "gd_norm": 0.113777,
+      "igd_raw": 0.013054,
+      "gd_raw": 0.635573,
+      "sp_norm": 0.166675,
+      "exact_matched": 10,
+      "exact_total": 11
+    },
+    {
+      "seed": 2021,
+      "n_solutions": 23,
+      "elapsed_s": 7.84,
+      "igd_norm": 2e-06,
+      "gd_norm": 0.114158,
+      "igd_raw": 2.8e-05,
+      "gd_raw": 0.588344,
+      "sp_norm": 0.146906,
+      "exact_matched": 11,
+      "exact_total": 11
+    },
+    {
+      "seed": 2022,
+      "n_solutions": 22,
+      "elapsed_s": 7.83,
+      "igd_norm": 0.047023,
+      "gd_norm": 0.119346,
+      "igd_raw": 0.080143,
+      "gd_raw": 0.615086,
+      "sp_norm": 0.097783,
+      "exact_matched": 10,
+      "exact_total": 11
+    },
+    {
+      "seed": 2023,
+      "n_solutions": 23,
+      "elapsed_s": 7.84,
+      "igd_norm": 2e-06,
+      "gd_norm": 0.114158,
+      "igd_raw": 2.8e-05,
+      "gd_raw": 0.588344,
+      "sp_norm": 0.146906,
+      "exact_matched": 11,
+      "exact_total": 11
+    },
+    {
+      "seed": 2024,
+      "n_solutions": 23,
+      "elapsed_s": 7.86,
+      "igd_norm": 2e-06,
+      "gd_norm": 0.114158,
+      "igd_raw": 2.8e-05,
+      "gd_raw": 0.588344,
+      "sp_norm": 0.146906,
+      "exact_matched": 11,
+      "exact_total": 11
+    }
+  ],
+  "nsga2_mean_igd_norm": 0.014666,
+  "nsga2_mean_gd_norm": 0.115119,
+  "nsga2_mean_igd_raw": 0.018656,
+  "nsga2_mean_gd_raw": 0.603138,
+  "hv_normalized_scip": 0.879523,
+  "hv_normalized_nsga2_best": 0.892118,
+  "hv_ratio_nsga2_over_scip": 1.01432
+}

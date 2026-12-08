@@ -1,0 +1,348 @@
+{
+  "total_elapsed_s": 1670.55,
+  "scales": [
+    7,
+    12,
+    18
+  ],
+  "n_runs": 25,
+  "reference_fronts": {
+    "n=7": {
+      "ref_front_size": 33,
+      "min_objs": [
+        0.714371,
+        406.806516,
+        2.102103
+      ],
+      "max_objs": [
+        1.016945,
+        432.907297,
+        3.265794
+      ]
+    },
+    "n=12": {
+      "ref_front_size": 86,
+      "min_objs": [
+        0.865179,
+        425.440763,
+        4.792927
+      ],
+      "max_objs": [
+        1.182618,
+        456.873224,
+        7.169414
+      ]
+    },
+    "n=18": {
+      "ref_front_size": 103,
+      "min_objs": [
+        1.201269,
+        464.859526,
+        9.512568
+      ],
+      "max_objs": [
+        1.644899,
+        504.892563,
+        15.4236
+      ]
+    }
+  },
+  "table4_ablation": [
+    {
+      "scale": "n=7",
+      "algorithm": "传统 NSGA-II",
+      "IGD_mean": 0.0522,
+      "IGD_sd": 0.0248,
+      "HV_mean": 0.6237,
+      "HV_sd": 0.0319,
+      "SP_mean": 0.1021,
+      "SP_sd": 0.0176,
+      "p_IGD": null,
+      "p_HV": null,
+      "p_SP": null,
+      "mean_time_s": 28.45
+    },
+    {
+      "scale": "n=7",
+      "algorithm": "传统+精英档案",
+      "IGD_mean": 0.0671,
+      "IGD_sd": 0.0279,
+      "HV_mean": 0.6151,
+      "HV_sd": 0.0276,
+      "SP_mean": 0.1032,
+      "SP_sd": 0.0201,
+      "p_IGD": 0.0851,
+      "p_HV": 0.381,
+      "p_SP": 0.9158,
+      "mean_time_s": 23.83
+    },
+    {
+      "scale": "n=7",
+      "algorithm": "传统+定向变异",
+      "IGD_mean": 0.013,
+      "IGD_sd": 0.0134,
+      "HV_mean": 0.676,
+      "HV_sd": 0.0121,
+      "SP_mean": 0.0975,
+      "SP_sd": 0.0066,
+      "p_IGD": 0.0,
+      "p_HV": 0.0,
+      "p_SP": 0.4108,
+      "mean_time_s": 33.42
+    },
+    {
+      "scale": "n=7",
+      "algorithm": "改进 NSGA-II",
+      "IGD_mean": 0.0257,
+      "IGD_sd": 0.0128,
+      "HV_mean": 0.6606,
+      "HV_sd": 0.0193,
+      "SP_mean": 0.0987,
+      "SP_sd": 0.0135,
+      "p_IGD": 0.0,
+      "p_HV": 0.0,
+      "p_SP": 0.1266,
+      "mean_time_s": 14.08
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "传统 NSGA-II",
+      "IGD_mean": 0.1824,
+      "IGD_sd": 0.0363,
+      "HV_mean": 0.6926,
+      "HV_sd": 0.0823,
+      "SP_mean": 0.1189,
+      "SP_sd": 0.0486,
+      "p_IGD": null,
+      "p_HV": null,
+      "p_SP": null,
+      "mean_time_s": 26.11
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "传统+精英档案",
+      "IGD_mean": 0.2054,
+      "IGD_sd": 0.0637,
+      "HV_mean": 0.6627,
+      "HV_sd": 0.0797,
+      "SP_mean": 0.1158,
+      "SP_sd": 0.0494,
+      "p_IGD": 0.2635,
+      "p_HV": 0.2411,
+      "p_SP": 0.751,
+      "mean_time_s": 13.41
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "传统+定向变异",
+      "IGD_mean": 0.126,
+      "IGD_sd": 0.0184,
+      "HV_mean": 0.7791,
+      "HV_sd": 0.0387,
+      "SP_mean": 0.0977,
+      "SP_sd": 0.0367,
+      "p_IGD": 0.0,
+      "p_HV": 0.0001,
+      "p_SP": 0.1908,
+      "mean_time_s": 13.31
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "改进 NSGA-II",
+      "IGD_mean": 0.1421,
+      "IGD_sd": 0.0317,
+      "HV_mean": 0.7613,
+      "HV_sd": 0.0474,
+      "SP_mean": 0.0885,
+      "SP_sd": 0.0299,
+      "p_IGD": 0.0008,
+      "p_HV": 0.0028,
+      "p_SP": 0.0125,
+      "mean_time_s": 15.21
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "传统 NSGA-II",
+      "IGD_mean": 0.3661,
+      "IGD_sd": 0.1385,
+      "HV_mean": 0.4698,
+      "HV_sd": 0.1611,
+      "SP_mean": 0.1179,
+      "SP_sd": 0.0759,
+      "p_IGD": null,
+      "p_HV": null,
+      "p_SP": null,
+      "mean_time_s": 13.24
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "传统+精英档案",
+      "IGD_mean": 0.3977,
+      "IGD_sd": 0.2115,
+      "HV_mean": 0.4618,
+      "HV_sd": 0.2337,
+      "SP_mean": 0.0864,
+      "SP_sd": 0.0482,
+      "p_IGD": 0.731,
+      "p_HV": 0.7712,
+      "p_SP": 0.22,
+      "mean_time_s": 15.3
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "传统+定向变异",
+      "IGD_mean": 0.2494,
+      "IGD_sd": 0.1478,
+      "HV_mean": 0.7058,
+      "HV_sd": 0.2012,
+      "SP_mean": 0.0925,
+      "SP_sd": 0.0426,
+      "p_IGD": 0.0005,
+      "p_HV": 0.0,
+      "p_SP": 0.2099,
+      "mean_time_s": 15.04
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "改进 NSGA-II",
+      "IGD_mean": 0.2761,
+      "IGD_sd": 0.1561,
+      "HV_mean": 0.6785,
+      "HV_sd": 0.244,
+      "SP_mean": 0.0868,
+      "SP_sd": 0.0422,
+      "p_IGD": 0.0275,
+      "p_HV": 0.0023,
+      "p_SP": 0.1563,
+      "mean_time_s": 16.81
+    }
+  ],
+  "table5_comparison": [
+    {
+      "scale": "n=7",
+      "algorithm": "MOEA/D",
+      "IGD_mean": 0.099,
+      "IGD_sd": 0.0356,
+      "HV_mean": 0.566,
+      "HV_sd": 0.0455,
+      "SP_mean": 0.1283,
+      "SP_sd": 0.0335,
+      "p_IGD": 0.0,
+      "p_HV": 0.0,
+      "p_SP": 0.0001,
+      "mean_time_s": 49.8
+    },
+    {
+      "scale": "n=7",
+      "algorithm": "SPEA2",
+      "IGD_mean": 0.0643,
+      "IGD_sd": 0.0255,
+      "HV_mean": 0.6108,
+      "HV_sd": 0.0358,
+      "SP_mean": 0.1023,
+      "SP_sd": 0.023,
+      "p_IGD": 0.0,
+      "p_HV": 0.0,
+      "p_SP": 0.8119,
+      "mean_time_s": 26.79
+    },
+    {
+      "scale": "n=7",
+      "algorithm": "改进 NSGA-II",
+      "IGD_mean": 0.0257,
+      "IGD_sd": 0.0128,
+      "HV_mean": 0.6606,
+      "HV_sd": 0.0193,
+      "SP_mean": 0.0987,
+      "SP_sd": 0.0135,
+      "p_IGD": null,
+      "p_HV": null,
+      "p_SP": null,
+      "mean_time_s": 14.08
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "MOEA/D",
+      "IGD_mean": 0.232,
+      "IGD_sd": 0.034,
+      "HV_mean": 0.6439,
+      "HV_sd": 0.0595,
+      "SP_mean": 0.1871,
+      "SP_sd": 0.0887,
+      "p_IGD": 0.0,
+      "p_HV": 0.0,
+      "p_SP": 0.0,
+      "mean_time_s": 26.64
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "SPEA2",
+      "IGD_mean": 0.1957,
+      "IGD_sd": 0.0453,
+      "HV_mean": 0.6792,
+      "HV_sd": 0.0783,
+      "SP_mean": 0.1288,
+      "SP_sd": 0.0671,
+      "p_IGD": 0.0001,
+      "p_HV": 0.0006,
+      "p_SP": 0.0051,
+      "mean_time_s": 10.06
+    },
+    {
+      "scale": "n=12",
+      "algorithm": "改进 NSGA-II",
+      "IGD_mean": 0.1421,
+      "IGD_sd": 0.0317,
+      "HV_mean": 0.7613,
+      "HV_sd": 0.0474,
+      "SP_mean": 0.0885,
+      "SP_sd": 0.0299,
+      "p_IGD": null,
+      "p_HV": null,
+      "p_SP": null,
+      "mean_time_s": 15.21
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "MOEA/D",
+      "IGD_mean": 0.4503,
+      "IGD_sd": 0.1797,
+      "HV_mean": 0.4157,
+      "HV_sd": 0.2315,
+      "SP_mean": 0.1577,
+      "SP_sd": 0.0591,
+      "p_IGD": 0.0012,
+      "p_HV": 0.0006,
+      "p_SP": 0.0001,
+      "mean_time_s": 42.84
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "SPEA2",
+      "IGD_mean": 0.3436,
+      "IGD_sd": 0.1923,
+      "HV_mean": 0.5346,
+      "HV_sd": 0.2401,
+      "SP_mean": 0.1184,
+      "SP_sd": 0.0775,
+      "p_IGD": 0.3254,
+      "p_HV": 0.0755,
+      "p_SP": 0.1409,
+      "mean_time_s": 14.29
+    },
+    {
+      "scale": "n=18",
+      "algorithm": "改进 NSGA-II",
+      "IGD_mean": 0.2761,
+      "IGD_sd": 0.1561,
+      "HV_mean": 0.6785,
+      "HV_sd": 0.244,
+      "SP_mean": 0.0868,
+      "SP_sd": 0.0422,
+      "p_IGD": null,
+      "p_HV": null,
+      "p_SP": null,
+      "mean_time_s": 16.81
+    }
+  ]
+}
