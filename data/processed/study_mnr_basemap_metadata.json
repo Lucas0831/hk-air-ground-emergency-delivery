@@ -1,0 +1,24 @@
+{
+  "source_url": "http://bzdt.ch.mnr.gov.cn/index.html",
+  "boundary_modified": false,
+  "scale_bar_policy": "linear_scale_bar_only",
+  "crs_target": "EPSG:2326",
+  "maps": {
+    "4343": {
+      "title": "粤港澳大湾区区域图（一） 1:120万",
+      "approval_no": "GS(2019)4343号",
+      "eps": "D:\\workspace\\GIS_HONGKONG\\data\\raw\\mnr_standard_maps\\4o28b0625501ad13015501ad2bfc0417b\\4o28b0625501ad13015501ad2bfc0417.eps",
+      "png_900dpi": "D:\\workspace\\GIS_HONGKONG\\data\\raw\\mnr_standard_maps\\mnr_gs2019_4343_900dpi.png",
+      "hk_geotiff_2326": "D:\\workspace\\GIS_HONGKONG\\data\\processed\\study_mnr_gs2019_4343_hk_2326.tif",
+      "gba_geotiff_2326": "D:\\workspace\\GIS_HONGKONG\\data\\processed\\study_mnr_gs2019_4343_gba_2326.tif"
+    },
+    "4342": {
+      "title": "粤港澳大湾区区域图（二） 1:120万",
+      "approval_no": "GS(2019)4342号",
+      "eps": "D:\\workspace\\GIS_HONGKONG\\data\\raw\\mnr_standard_maps\\4o28b0625501ad13015501ad2bfc0418b\\4o28b0625501ad13015501ad2bfc0418.EPS",
+      "png_900dpi": "D:\\workspace\\GIS_HONGKONG\\data\\raw\\mnr_standard_maps\\mnr_gs2019_4342_900dpi.png",
+      "hk_geotiff_2326": "D:\\workspace\\GIS_HONGKONG\\data\\processed\\study_mnr_gs2019_4342_hk_2326.tif",
+      "gba_geotiff_2326": "D:\\workspace\\GIS_HONGKONG\\data\\processed\\study_mnr_gs2019_4342_gba_2326.tif"
+    }
+  }
+}

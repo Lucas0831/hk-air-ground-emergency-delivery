@@ -1,0 +1,253 @@
+{
+  "scenario": "Hong Kong 7 Contiguous Districts (Kowloon 5 + Kwai Tsing + Sha Tin, 2020)",
+  "currency": "HKD",
+  "fx_reference": {
+    "2020_avg_hkd_per_cny": 1.125
+  },
+  "hospitals": {
+    "scope": "14 Public Hospitals (Hospital Authority, 2020)",
+    "file": "data/processed/study_hospitals_public_2020.gpkg"
+  },
+  "entropy_weights": {
+    "hosp_access_h": 0.026697,
+    "case_count": 0.128505,
+    "pop_density_km2": 0.049905,
+    "poi_transport": 0.087387,
+    "poi_enterprise": 0.208097,
+    "poi_leisure": 0.147838,
+    "poi_shopping": 0.182529,
+    "poi_catering": 0.169042
+  },
+  "physical_parameters": {
+    "w_d_kg": 20.0,
+    "B_Wh": 1000.0,
+    "v_d_kmh": 45.0,
+    "g_ms2": 9.81,
+    "rho_kgm3": 1.225,
+    "zeta_m2": 0.44,
+    "n_rotors": 6,
+    "alpha_L_per_km": 0.1,
+    "beta_L_per_km_kg": 0.0003,
+    "drone_obstacle_buffer_m": 3.0,
+    "T_ei_hours": 0.5,
+    "T_li_hours_choices": [
+      1.5,
+      2.0
+    ],
+    "a1": 2.0,
+    "a2": 1.5,
+    "Q_drone_kg_recommended": 5.0,
+    "Q_trunk_kg_recommended": 1000.0
+  },
+  "economic_parameters_hkd_2020": {
+    "y_t_HKD_per_L": 13.5,
+    "y_t_source": "2020 Hong Kong Euro V road diesel retail reference (C&SD/LegCo, ~HK$13.50/L; zero fuel duty)",
+    "y_d_HKD_per_kWh": 1.218,
+    "y_d_source": "CLP Power Hong Kong 2020 Average Net Tariff = 121.8 HK cents/kWh",
+    "y_t_prime_HKD_per_km": 1.35,
+    "y_d_prime_HKD_per_km": 0.79,
+    "lambda_soft_penalty_HKD_per_h": 22.5,
+    "M_hard_penalty_HKD": 1125.0,
+    "E_TD_fixed_cost_HKD": 340.0
+  },
+  "algorithm_parameters": {
+    "max_generations": 250,
+    "pop_size": 200,
+    "crossover_prob": 0.7,
+    "mutation_probs": {
+      "swap_or_invert": 0.5,
+      "guided_metropolis": 0.4,
+      "boundary_flip": 0.1
+    },
+    "archive_backtrack_prob": 0.1
+  },
+  "demand_sampling": {
+    "strategy": "Stratified sampling across all 7 districts (high/extreme urgency pool, nested n=6/7/12/14/18/21)",
+    "demand_file": "data/processed/study_demand_top21_2020.gpkg",
+    "truck_od_file": "data/processed/study_truck_od_top21.json",
+    "drone_od_file": "data/processed/study_drone_astar_od_top21.json",
+    "quotas_n21": {
+      "油尖旺區 Yau Tsim Mong District": 5,
+      "觀塘區 Kwun Tong District": 3,
+      "深水埗區 Sham Shui Po District": 3,
+      "沙田區 Sha Tin District": 3,
+      "九龍城區 Kowloon City District": 3,
+      "黃大仙區 Wong Tai Sin District": 2,
+      "葵青區 Kwai Tsing District": 2
+    },
+    "nodes_n6": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "nodes_n7": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07"
+    ],
+    "nodes_n12": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "nodes_n14": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14"
+    ],
+    "nodes_n18": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18"
+    ],
+    "nodes_n21": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21"
+    ]
+  },
+  "scenario_rules_finalized": {
+    "rationale_doc": "data/processed/study_scenario_parameters_and_rationale.md",
+    "item1_road_network_and_speed": {
+      "scheme": "Scheme B (HK Cap.374 HGV 70 km/h cap + Transport Department urban operational reduction)",
+      "topology": "undirected_4_tier_high_grade_network",
+      "truck_speeds_kmh": {
+        "motorway": 60.0,
+        "motorway_link": 35.0,
+        "trunk": 50.0,
+        "trunk_link": 30.0,
+        "primary": 30.0,
+        "primary_link": 25.0,
+        "secondary": 25.0,
+        "secondary_link": 20.0
+      },
+      "connector_speed_kmh": 15.0
+    },
+    "item2_time_window_and_urgency": {
+      "scheme": "Scheme 2A (Urgency-tier bound hard/soft time windows)",
+      "T_ei_hours": 0.5,
+      "T_li_hours_choices": [
+        1.5,
+        2.0
+      ],
+      "hard_tw_rule": "极度紧迫 -> phi=0 (hard), T_li=1.5h",
+      "soft_tw_rule": "高度紧迫 -> phi=1 (soft), seeded(2020) T_li in {1.5, 2.0}h",
+      "early_reward_slope": 0.5,
+      "early_reward_floor": 0.1,
+      "a1": 2.0,
+      "a2": 1.5,
+      "hard_urgency_penalty": 100.0,
+      "failure_threshold": 100000.0
+    },
+    "item3_drone_payload_and_fixed_cost": {
+      "scheme": "Scheme 3A (Mixed light/heavy payload) + 3-Cost-A (Unified 2020 HKD fixed baseline)",
+      "Q_drone_kg": 5.0,
+      "Q_trunk_kg": 1000.0,
+      "light_payload_range_kg": [
+        1.5,
+        5.0
+      ],
+      "heavy_truck_only_range_kg": [
+        5.5,
+        8.0
+      ],
+      "heavy_node_count_in_n21": 4,
+      "E_TD_fixed_cost_HKD": 340.0,
+      "battery_swap_time_h": 0.0
+    },
+    "item4_obstacle_avoidance": {
+      "scheme": "Static 3.0m buffer (5m grid A* + giant free-space pad snap) + Dynamic Scheme 4A",
+      "static_buffer_m": 3.0,
+      "obstacle_grid_res_m": 5.0,
+      "dynamic_obstacle_count": 5,
+      "dynamic_radius_m_range": [
+        15.0,
+        30.0
+      ],
+      "dynamic_speed_ms_range": [
+        1.5,
+        2.5
+      ],
+      "vo_speed_decay_ratio_range": [
+        0.3,
+        1.0
+      ]
+    },
+    "item5_sampling_and_experiment_scales": {
+      "scheme": "Scheme 5A (7-district multiple scale progression)",
+      "scip_exact_validation_n": 6,
+      "ablation_and_moea_scales": [
+        7,
+        12,
+        18
+      ],
+      "ablation_and_moea_runs": 25,
+      "collaborative_and_vo_scales": [
+        7,
+        14,
+        21
+      ],
+      "collaborative_and_vo_runs": 25
+    }
+  }
+}

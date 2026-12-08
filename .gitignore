@@ -1,0 +1,37 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large raw datasets (root & data/raw)
+2020.zip
+CHP_HK_COVID19_V1_*.geojson
+hkg_pop_2020_*.tif
+data/raw/
+
+# Large processed GIS binaries & intermediate layers
+data/processed/*.gpkg
+data/processed/*.tif
+data/processed/*.tif.aux.xml
+data/processed/*_buildings*.geojson
+data/processed/*_crowd_pois*.geojson
+data/processed/*_roads_*.geojson
+data/processed/*_cases_*.geojson
+
+# Earlier Kowloon-only draft artifacts
+data/processed/kowloon_*
+data/processed/hk_2020_model_params.json
+kowloon_2020.qgz
+kowloon_preview.png
+kowloon_urgency_preview.png
+study_urgency_preview.png
