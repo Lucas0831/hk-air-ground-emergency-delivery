@@ -35,3 +35,6 @@ kowloon_2020.qgz
 kowloon_preview.png
 kowloon_urgency_preview.png
 study_urgency_preview.png
+
+# Third-party reference papers (do not publish to GitHub)
+reference/
