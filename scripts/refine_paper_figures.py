@@ -163,10 +163,25 @@ def _worker_fig6(task: Tuple[int, bool, int]) -> Tuple[int, bool, List[List[floa
 
 
 def build_fig6():
+    import pandas as pd
     from matplotlib.lines import Line2D
+    from mpl_toolkits.mplot3d import proj3d
+    from matplotlib.patches import FancyArrowPatch
+
+    class Arrow3D(FancyArrowPatch):
+        def __init__(self, xs, ys, zs, *args, **kwargs):
+            super().__init__((0, 0), (0, 0), *args, **kwargs)
+            self._verts3d = xs, ys, zs
+
+        def do_3d_projection(self, renderer=None):
+            xs3d, ys3d, zs3d = self._verts3d
+            xs, ys, zs = proj3d.proj_transform(xs3d, ys3d, zs3d, self.axes.M)
+            self.set_positions((xs[0], ys[0]), (xs[1], ys[1]))
+            return np.min(zs)
+
     plt = _setup_plt()
     scales = [7, 14, 21]
-    seeds = [2020, 2021, 2022]
+    seeds = [2020, 2021, 2022, 2023, 2024, 2025]
     tasks = [(n, ad, s) for n in scales for ad in (False, True) for s in seeds]
 
     collected = {(n, ad): [] for n in scales for ad in (False, True)}
@@ -178,46 +193,117 @@ def build_fig6():
             n, ad, pts = fut.result()
             collected[(n, ad)].extend(pts)
             done += 1
-            if done % 6 == 0 or done == len(tasks):
+            if done % 9 == 0 or done == len(tasks):
                 print(f"  Fig 6 progress: {done}/{len(tasks)}", flush=True)
 
-    fig = plt.figure(figsize=(14.4, 4.7), dpi=300)
+    df_raw = pd.read_csv(OUT_EXP3 / "exp3_raw_runs.csv")
+    df_perf = pd.read_csv(OUT_EXP3 / "exp3_mode_performance.csv")
+
+    fig = plt.figure(figsize=(14.6, 5.0), dpi=300)
     for idx_s, n in enumerate(scales):
         ax = fig.add_subplot(1, 3, idx_s + 1, projection="3d")
         tr_all = np.array(collected[(n, False)], dtype=np.float64)
         co_all = np.array(collected[(n, True)], dtype=np.float64)
 
-        # Deduplicate rounded points & keep non-dominated feasible fronts
         tr_pts = tr_all[filter_nondominated(tr_all, tol=1e-6)]
         co_pts = co_all[filter_nondominated(co_all, tol=1e-6)]
 
-        # Also if pure truck has very few points (e.g. n=7), include unique near-front points from runs
-        if len(tr_pts) < 8 and len(tr_all) > len(tr_pts):
+        # Keep richer unique near-front points if pure truck has very few exact ND points
+        if len(tr_pts) < 12 and len(tr_all) > len(tr_pts):
             _, uniq_idx = np.unique(np.round(tr_all, 4), axis=0, return_index=True)
             tr_pts = tr_all[uniq_idx]
-        if len(co_pts) > 45:
-            # Evenly subsample for visual clarity if very dense
+        if len(co_pts) > 55:
             order = np.argsort(co_pts[:, 0])
-            pick = np.linspace(0, len(order) - 1, 40, dtype=int)
+            pick = np.linspace(0, len(order) - 1, 50, dtype=int)
             co_pts = co_pts[order[pick]]
-        if len(tr_pts) > 45:
+        if len(tr_pts) > 55:
             order = np.argsort(tr_pts[:, 0])
-            pick = np.linspace(0, len(order) - 1, 40, dtype=int)
+            pick = np.linspace(0, len(order) - 1, 50, dtype=int)
             tr_pts = tr_pts[order[pick]]
 
-        comb = np.vstack([tr_pts, co_pts])
+        # Feasible single-objective GA anchor points from Exp 3 (25 runs)
+        sga_modes = ["单目标GA(时间)", "单目标GA(成本)", "单目标GA(紧迫度)"]
+        sub_sga = df_raw[(df_raw["scale"] == n) & (df_raw["mode"].isin(sga_modes)) & (df_raw["hard_tw_violations"] == 0)]
+        sga_pts = sub_sga[["f1_time_h", "f2_cost_hkd", "f3_urgency"]].to_numpy(dtype=np.float64)
+        if len(sga_pts) > 24:
+            _, uniq_s = np.unique(np.round(sga_pts, 3), axis=0, return_index=True)
+            sga_pts = sga_pts[uniq_s]
+            if len(sga_pts) > 24:
+                pick = np.linspace(0, len(sga_pts) - 1, 24, dtype=int)
+                sga_pts = sga_pts[pick]
+
+        # Mode mean points from Exp 3 summary table for transition arrow
+        row_tr = df_perf[(df_perf["scale"] == f"n={n}") & (df_perf["mode"] == "纯卡车")].iloc[0]
+        row_co = df_perf[(df_perf["scale"] == f"n={n}") & (df_perf["mode"] == "协同+静态避障")].iloc[0]
+        m_tr = np.array([row_tr["mean_time_h"], row_tr["mean_cost_hkd"], row_tr["mean_urgency"]], dtype=np.float64)
+        m_co = np.array([row_co["mean_time_h"], row_co["mean_cost_hkd"], row_co["mean_urgency"]], dtype=np.float64)
+
+        dt_pct = (m_co[0] - m_tr[0]) / m_tr[0] * 100.0
+        dc_pct = (m_co[1] - m_tr[1]) / m_tr[1] * 100.0
+        du_pct = (m_co[2] - m_tr[2]) / m_tr[2] * 100.0
+
+        # Joint normalization across all plotted points
+        comb_list = [tr_pts, co_pts, m_tr[None, :], m_co[None, :]]
+        if len(sga_pts) > 0:
+            comb_list.append(sga_pts)
+        comb = np.vstack(comb_list)
         lo, hi = comb.min(axis=0), comb.max(axis=0)
         sp = np.where(hi - lo > 1e-12, hi - lo, 1.0)
+
         tr_n = (tr_pts - lo) / sp
         co_n = (co_pts - lo) / sp
+        sga_n = (sga_pts - lo) / sp if len(sga_pts) > 0 else np.empty((0, 3))
+        m_tr_n = (m_tr - lo) / sp
+        m_co_n = (m_co - lo) / sp
 
-        # Semi-transparent XY floor projections (z=0)
-        ax.scatter(tr_n[:, 0], tr_n[:, 1], np.zeros(len(tr_n)), c="#e05a5a", marker="o", s=34, alpha=0.14, edgecolors="none", depthshade=False)
-        ax.scatter(co_n[:, 0], co_n[:, 1], np.zeros(len(co_n)), c="#3b82c4", marker="s", s=30, alpha=0.14, edgecolors="none", depthshade=False)
+        # Three orthogonal wall projections (floor z=-0.02, back-left y=1.04, back-right x=-0.04)
+        # Note: with azim=-52, visible back walls are z=-0.02 (bottom), y=1.04 (back-right), x=-0.04 (back-left)
+        for pts_n, col, mk in ((tr_n, "#e05a5a", "o"), (co_n, "#3b82c4", "s"), (sga_n, "#2e9e66", "D")):
+            if len(pts_n) == 0:
+                continue
+            ax.scatter(pts_n[:, 0], pts_n[:, 1], np.full(len(pts_n), -0.02), c=col, marker=mk, s=22, alpha=0.18, edgecolors="none", depthshade=False)
+            ax.scatter(pts_n[:, 0], np.full(len(pts_n), 1.04), pts_n[:, 2], c=col, marker=mk, s=20, alpha=0.16, edgecolors="none", depthshade=False)
+            ax.scatter(np.full(len(pts_n), -0.04), pts_n[:, 1], pts_n[:, 2], c=col, marker=mk, s=20, alpha=0.16, edgecolors="none", depthshade=False)
 
-        # 3D Pareto points
-        ax.scatter(tr_n[:, 0], tr_n[:, 1], tr_n[:, 2], c="#e05a5a", edgecolor="#ffffff", lw=0.45, marker="o", s=54, alpha=0.88, depthshade=False, label="纯卡车")
-        ax.scatter(co_n[:, 0], co_n[:, 1], co_n[:, 2], c="#3b82c4", edgecolor="#ffffff", lw=0.45, marker="s", s=46, alpha=0.90, depthshade=False, label="协同+静态避障")
+        # 3D scatter points
+        if len(sga_n) > 0:
+            ax.scatter(sga_n[:, 0], sga_n[:, 1], sga_n[:, 2], c="#2e9e66", edgecolor="#ffffff", lw=0.45, marker="D", s=34, alpha=0.82, depthshade=False)
+        ax.scatter(tr_n[:, 0], tr_n[:, 1], tr_n[:, 2], c="#e05a5a", edgecolor="#ffffff", lw=0.45, marker="o", s=52, alpha=0.90, depthshade=False)
+        ax.scatter(co_n[:, 0], co_n[:, 1], co_n[:, 2], c="#3b82c4", edgecolor="#ffffff", lw=0.45, marker="s", s=46, alpha=0.92, depthshade=False)
+
+        # Highlight mode means (stars) & 3D transition arrow from Pure Truck -> Collaborative
+        ax.scatter([m_tr_n[0]], [m_tr_n[1]], [m_tr_n[2]], c="#b2182b", edgecolor="#ffffff", lw=0.8, marker="*", s=165, zorder=20, depthshade=False)
+        ax.scatter([m_co_n[0]], [m_co_n[1]], [m_co_n[2]], c="#08519c", edgecolor="#ffffff", lw=0.8, marker="*", s=165, zorder=20, depthshade=False)
+
+        arr = Arrow3D(
+            [m_tr_n[0], m_co_n[0]],
+            [m_tr_n[1], m_co_n[1]],
+            [m_tr_n[2], m_co_n[2]],
+            mutation_scale=13,
+            lw=1.35,
+            ls="--",
+            arrowstyle="-|>",
+            color="#444444",
+            alpha=0.82,
+            zorder=15,
+        )
+        ax.add_artist(arr)
+
+        # Annotate three-objective simultaneous reduction at arrow midpoint
+        mid = 0.50 * (m_tr_n + m_co_n)
+        lbl_box = f"时间 {dt_pct:.1f}%\n成本 {dc_pct:.1f}%\n紧迫度 {du_pct:.1f}%"
+        ax.text(
+            mid[0] - 0.04,
+            mid[1] + 0.02,
+            min(0.92, mid[2] + 0.16),
+            lbl_box,
+            fontsize=7.6,
+            color="#222222",
+            ha="center",
+            va="center",
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#999999", lw=0.65, alpha=0.88),
+            zorder=25,
+        )
 
         ax.set_xlim(-0.04, 1.04)
         ax.set_ylim(-0.04, 1.04)
@@ -228,30 +314,32 @@ def build_fig6():
         ax.tick_params(axis="both", which="major", labelsize=7.5, pad=2)
         ax.tick_params(axis="z", which="major", labelsize=7.5, pad=4)
 
-        ax.set_xlabel("时间", fontsize=9.2, labelpad=6)
-        ax.set_ylabel("成本", fontsize=9.2, labelpad=6)
-        ax.set_zlabel("紧迫度", fontsize=9.2, labelpad=8)
-        ax.view_init(elev=20, azim=-52)
+        ax.set_xlabel("归一化时间", fontsize=9.0, labelpad=6)
+        ax.set_ylabel("归一化成本", fontsize=9.0, labelpad=6)
+        ax.set_zlabel("归一化紧迫度", fontsize=9.0, labelpad=8)
+        ax.view_init(elev=21, azim=-50)
         ax.xaxis.pane.fill = False
         ax.yaxis.pane.fill = False
         ax.zaxis.pane.fill = False
-        ax.xaxis.pane.set_edgecolor("#dddddd")
-        ax.yaxis.pane.set_edgecolor("#dddddd")
-        ax.zaxis.pane.set_edgecolor("#dddddd")
+        ax.xaxis.pane.set_edgecolor("#d8d8d8")
+        ax.yaxis.pane.set_edgecolor("#d8d8d8")
+        ax.zaxis.pane.set_edgecolor("#d8d8d8")
         ax.set_title(f"({chr(97 + idx_s)}) $n$={n}", y=-0.12, fontsize=10.5)
 
     legend_handles = [
-        Line2D([0], [0], marker="o", color="w", label="纯卡车", markerfacecolor="#e05a5a", markersize=7.5),
-        Line2D([0], [0], marker="s", color="w", label="协同+静态避障", markerfacecolor="#3b82c4", markersize=7.0),
+        Line2D([0], [0], marker="o", color="w", label="纯卡车前沿", markerfacecolor="#e05a5a", markersize=7.2),
+        Line2D([0], [0], marker="s", color="w", label="协同+静态避障前沿", markerfacecolor="#3b82c4", markersize=6.8),
+        Line2D([0], [0], marker="D", color="w", label="单目标GA可行解", markerfacecolor="#2e9e66", markersize=6.0),
+        Line2D([0], [0], marker="*", color="#444444", ls="--", lw=1.2, label="模式均值与同步优化跃迁", markerfacecolor="#08519c", markersize=9.5),
     ]
     fig.legend(
         handles=legend_handles,
         loc="upper center",
-        ncol=2,
+        ncol=4,
         frameon=False,
-        fontsize=10.5,
-        bbox_to_anchor=(0.5, 0.98),
-        columnspacing=2.5,
+        fontsize=9.8,
+        bbox_to_anchor=(0.5, 0.985),
+        columnspacing=1.8,
     )
     plt.subplots_adjust(left=0.02, right=0.96, bottom=0.12, top=0.90, wspace=0.14)
     out_path = OUT_EXP3 / "exp3_fig6_pareto_3d.png"
