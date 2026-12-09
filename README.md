@@ -48,9 +48,9 @@ uv sync
 
 ## 期刊精修图件一览（300 DPI，宋体 + Times New Roman）
 
-| **图 2：空-地协同配送机制示意图（无底色，含 PPT 源文件）** | **图 3：医疗可达性与需求紧迫性空间格局（标准底图）** |
+| **图 2：空-地协同配送机制示意图（无底色，含 PPT 源文件）** | **图 3：医疗可达性与需求紧迫性空间格局（纯白底版）** |
 | :---: | :---: |
-| ![图 2 空-地协同配送机制](results/figures/fig2_collaborative_mechanism.png) | ![图 3 医疗可达性与需求紧迫度](study_mnr_fig3_access_urgency.png) |
+| ![图 2 空-地协同配送机制](results/figures/fig2_collaborative_mechanism.png) | ![图 3 医疗可达性与需求紧迫度](study_fig3_access_urgency_white.png) |
 | **图 4：实验设计方案（无底色，含 `.drawio` 源文件）** | **图 5：不同规模下各配送模式综合效能对比** |
 | ![图 4 实验设计方案](results/figures/fig4_experiment_design.png) | ![图 5 配送模式对比](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) |
 | **图 6：三维目标空间帕累托前沿对比** | **图 7：无人机静态与动态避障路径规划结果** |

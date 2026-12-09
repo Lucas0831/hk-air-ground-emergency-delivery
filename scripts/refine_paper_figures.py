@@ -538,11 +538,9 @@ def build_fig3():
     import geopandas as gpd
     import matplotlib.patches as mpatches
     import pandas as pd
-    import rasterio
     from matplotlib.lines import Line2D
     plt = _setup_plt()
-    print("[INFO] Building refined Fig 3 (MNR GS(2019)4342 basemap + 500m grid)...", flush=True)
-    mnr_tif = PROCESSED_DIR / "study_mnr_gs2019_4342_hk_2326.tif"
+    print("[INFO] Building refined Fig 3 (clean white background + 500m grid + district boundaries)...", flush=True)
     grid = gpd.read_file(PROCESSED_DIR / "study_grid_500m.gpkg").to_crs(2326)
     dists = gpd.read_file(PROCESSED_DIR / "study_districts.gpkg").to_crs(2326)
     core = grid[grid["is_core_cell"] == 1].copy()
@@ -553,13 +551,6 @@ def build_fig3():
     pad_y = 1400.0
     ex0, ex1, ey0, ey1 = xmin - pad_x, xmax + pad_x, ymin - pad_y, ymax + pad_y
 
-    from rasterio.windows import from_bounds
-    with rasterio.open(mnr_tif) as src:
-        win = from_bounds(ex0, ey0, ex1, ey1, src.transform).round_offsets().round_lengths()
-        rgb = np.transpose(src.read([1, 2, 3], window=win), (1, 2, 0))
-        wb = src.window_bounds(win)
-        bnds = type("B", (), {"left": wb[0], "bottom": wb[1], "right": wb[2], "top": wb[3]})()
-
     fig, axes = plt.subplots(1, 2, figsize=(13.6, 6.2), dpi=300)
 
     # Panel (a): Public hospital accessibility (6-class orange ramp, darker = faster access)
@@ -569,22 +560,20 @@ def build_fig3():
     core["acc_cls"] = pd.cut(core["hosp_access_h"], bins=bins_a, labels=labels_a)
 
     axes[0].set_facecolor("#ffffff")
-    axes[0].imshow(rgb, extent=[bnds.left, bnds.right, bnds.bottom, bnds.top], origin="upper", alpha=0.22, zorder=1)
     for lbl, col in zip(labels_a, colors_a):
         sub = core[core["acc_cls"] == lbl]
         if len(sub) > 0:
-            sub.plot(ax=axes[0], facecolor=col, edgecolor="#7a7a7a", lw=0.22, alpha=0.92, zorder=3)
+            sub.plot(ax=axes[0], facecolor=col, edgecolor="#7a7a7a", lw=0.25, alpha=1.0, zorder=3)
     dists.boundary.plot(ax=axes[0], color="#333333", lw=0.75, zorder=5)
 
     # Panel (b): 4-tier urgency distribution (pink -> deep red, Chinese tier labels)
     tier_order = ["常规紧迫", "中度紧迫", "高度紧迫", "极度紧迫"]
     tier_colors = ["#fcd5ce", "#f4978e", "#e5383b", "#a4161a"]
     axes[1].set_facecolor("#ffffff")
-    axes[1].imshow(rgb, extent=[bnds.left, bnds.right, bnds.bottom, bnds.top], origin="upper", alpha=0.22, zorder=1)
     for tier, col in zip(tier_order, tier_colors):
         sub = core[core["urgency_tier"] == tier]
         if len(sub) > 0:
-            sub.plot(ax=axes[1], facecolor=col, edgecolor="#7a7a7a", lw=0.22, alpha=0.93, zorder=3)
+            sub.plot(ax=axes[1], facecolor=col, edgecolor="#7a7a7a", lw=0.25, alpha=1.0, zorder=3)
     dists.boundary.plot(ax=axes[1], color="#333333", lw=0.75, zorder=5)
 
     # Formatting both map panels cleanly
@@ -642,7 +631,7 @@ def build_fig3():
         color="#333333",
     )
     plt.tight_layout(rect=[0.0, 0.07, 1.0, 1.0], w_pad=1.2)
-    out_path = BASE_DIR / "study_mnr_fig3_access_urgency.png"
+    out_path = BASE_DIR / "study_fig3_access_urgency_white.png"
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
     print(f"[OK] Saved refined Fig 3 -> {out_path}", flush=True)
