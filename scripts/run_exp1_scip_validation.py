@@ -30,7 +30,8 @@ from air_ground.scip_exact import generate_exact_pareto_front_scip
 OUT_DIR = BASE_DIR / "results" / "exp1_scip_validation"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+plt.rcParams["font.family"] = ["Times New Roman", "SimSun"]
+plt.rcParams["mathtext.fontset"] = "stix"
 plt.rcParams["axes.unicode_minus"] = False
 
 

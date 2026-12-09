@@ -219,7 +219,8 @@ def main():
     import pandas as pd
     import rasterio
 
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+    plt.rcParams["font.family"] = ["Times New Roman", "SimSun"]
+    plt.rcParams["mathtext.fontset"] = "stix"
     plt.rcParams["axes.unicode_minus"] = False
 
     all_modes = ["纯卡车", "协同+静态避障", "协同+复合避障", "单目标GA(时间)", "单目标GA(成本)", "单目标GA(紧迫度)"]

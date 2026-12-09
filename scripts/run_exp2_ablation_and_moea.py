@@ -169,7 +169,8 @@ def main():
     import matplotlib.pyplot as plt
     import pandas as pd
 
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+    plt.rcParams["font.family"] = ["Times New Roman", "SimSun"]
+    plt.rcParams["mathtext.fontset"] = "stix"
     plt.rcParams["axes.unicode_minus"] = False
 
     df_raw = pd.DataFrame(raw_rows)

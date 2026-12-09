@@ -31,7 +31,8 @@ def _setup_plt():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+    plt.rcParams["font.family"] = ["Times New Roman", "SimSun"]
+    plt.rcParams["mathtext.fontset"] = "stix"
     plt.rcParams["axes.unicode_minus"] = False
     return plt
 
@@ -237,7 +238,7 @@ def build_fig6():
         ax.xaxis.pane.set_edgecolor("#dddddd")
         ax.yaxis.pane.set_edgecolor("#dddddd")
         ax.zaxis.pane.set_edgecolor("#dddddd")
-        ax.set_title(f"({chr(97 + idx_s)}) n={n}", y=-0.12, fontsize=10.5)
+        ax.set_title(f"({chr(97 + idx_s)}) $n$={n}", y=-0.12, fontsize=10.5)
 
     legend_handles = [
         Line2D([0], [0], marker="o", color="w", label="纯卡车", markerfacecolor="#e05a5a", markersize=7.5),
