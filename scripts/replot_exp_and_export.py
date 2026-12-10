@@ -123,30 +123,36 @@ def replot_exp3_route_map():
     best = min(ok, key=lambda ind: ind.objs[0] + 0.05 * ind.objs[2])
     ev21 = evaluate_solution(best.chrom, inst21, allow_drone=True)
 
+    import matplotlib.patheffects as pe
     mnr_tif = PROCESSED_DIR / "study_mnr_gs2019_4342_hk_2326.tif"
     fig_m, ax_m = plt.subplots(figsize=(10.5, 8.8), dpi=300)
     with rasterio.open(mnr_tif) as src:
         rgb = np.transpose(src.read([1, 2, 3]), (1, 2, 0))
         bnds = src.bounds
-        ax_m.imshow(rgb, extent=[bnds.left, bnds.right, bnds.bottom, bnds.top], origin="upper", alpha=0.52)
+        ax_m.imshow(rgb, extent=[bnds.left, bnds.right, bnds.bottom, bnds.top], origin="upper", alpha=0.40)
 
     mx0, mx1, my0, my1 = 824500, 845500, 814500, 833500
     t_coords = np.array([inst21.coords_2326[nd] for nd in ev21.truck_route])
-    ax_m.plot(t_coords[:, 0], t_coords[:, 1], "-", color="#1f4e79", lw=2.1, alpha=0.92, zorder=4, label=f"卡车干线路径 ({ev21.truck_dist_km:.1f} km)")
+    truck_halo = [pe.Stroke(linewidth=4.8, foreground="white", alpha=0.88), pe.Normal()]
+    drone_halo = [pe.Stroke(linewidth=3.8, foreground="white", alpha=0.80), pe.Normal()]
+    ax_m.plot(
+        t_coords[:, 0], t_coords[:, 1], "-", color="#0066FF", lw=3.0, alpha=0.98,
+        path_effects=truck_halo, zorder=4, label=f"卡车干线路径 ({ev21.truck_dist_km:.1f} km)",
+    )
 
     for idx_d, (u, k, v) in enumerate(ev21.drone_sorties):
         p_go = grid.get_static_path_xy(tuple(inst21.pad_coords_2326[u]), tuple(inst21.pad_coords_2326[k]))
         p_bk = grid.get_static_path_xy(tuple(inst21.pad_coords_2326[k]), tuple(inst21.pad_coords_2326[v]))
         lbl = f"无人机低空避障航线 ({len(ev21.drone_sorties)} 架次, {ev21.drone_dist_km:.1f} km)" if idx_d == 0 else None
-        ax_m.plot(p_go[:, 0], p_go[:, 1], "--", color="#e31a1c", lw=1.6, alpha=0.9, zorder=5, label=lbl)
-        ax_m.plot(p_bk[:, 0], p_bk[:, 1], ":", color="#fb6a4a", lw=1.4, alpha=0.85, zorder=5)
+        ax_m.plot(p_go[:, 0], p_go[:, 1], "--", color="#E31A1C", lw=2.4, alpha=0.98, path_effects=drone_halo, zorder=5, label=lbl)
+        ax_m.plot(p_bk[:, 0], p_bk[:, 1], "--", color="#E31A1C", lw=2.4, alpha=0.98, path_effects=drone_halo, zorder=5)
 
     drone_set = {k for (_, k, _) in ev21.drone_sorties}
     truck_cust = [i for i in range(1, 22) if i not in drone_set]
     drone_cust = [i for i in range(1, 22) if i in drone_set]
-    ax_m.scatter(inst21.coords_2326[truck_cust, 0], inst21.coords_2326[truck_cust, 1], c="#1f4e79", edgecolors="white", s=46, zorder=7, label="卡车服务需求点")
-    ax_m.scatter(inst21.coords_2326[drone_cust, 0], inst21.coords_2326[drone_cust, 1], c="#e31a1c", edgecolors="white", marker="^", s=56, zorder=8, label="无人机服务需求点")
-    ax_m.scatter([inst21.coords_2326[0, 0]], [inst21.coords_2326[0, 1]], c="#ffbf00", edgecolors="#111111", marker="*", s=190, zorder=9, label="应急配送中心 (Depot)")
+    ax_m.scatter(inst21.coords_2326[truck_cust, 0], inst21.coords_2326[truck_cust, 1], c="#0066FF", edgecolors="white", linewidths=1.0, s=62, zorder=7, label="卡车服务需求点")
+    ax_m.scatter(inst21.coords_2326[drone_cust, 0], inst21.coords_2326[drone_cust, 1], c="#E31A1C", edgecolors="white", linewidths=1.0, marker="^", s=74, zorder=8, label="无人机服务需求点")
+    ax_m.scatter([inst21.coords_2326[0, 0]], [inst21.coords_2326[0, 1]], c="#ffbf00", edgecolors="#111111", marker="*", s=210, zorder=9, label="应急配送中心 (Depot)")
     for i in range(1, 22):
         ax_m.annotate(
             inst21.node_ids[i],
@@ -196,7 +202,7 @@ def export_submission_formats():
     sub_dir.mkdir(parents=True, exist_ok=True)
     sources = {
         "fig2_collaborative_mechanism": BASE_DIR / "results/figures/fig2_collaborative_mechanism.png",
-        "fig3_access_urgency": BASE_DIR / "study_mnr_fig3_access_urgency.png",
+        "fig3_access_urgency": BASE_DIR / "study_fig3_access_urgency_white.png",
         "fig_exp1_scip_vs_nsga2_n6": BASE_DIR / "results/exp1_scip_validation/exp1_scip_vs_nsga2_n6.png",
         "fig_exp2_ablation_and_moea": BASE_DIR / "results/exp2_ablation_and_moea/exp2_ablation_and_moea_plots.png",
         "fig5_mode_comparison": BASE_DIR / "results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png",
