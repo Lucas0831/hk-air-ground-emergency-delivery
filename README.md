@@ -46,7 +46,7 @@ uv sync
 
 ---
 
-## 期刊精修图件一览（300 DPI，宋体 + Times New Roman）
+## 期刊精修主图一览（图 1 – 图 8，300 DPI，宋体 + Times New Roman）
 
 | **图 1：总体研究框架与技术路线图（无底色，含 `.drawio` 源文件）** | **图 2：空-地协同配送机制示意图（无底色，含 PPT 源文件）** |
 | :---: | :---: |
@@ -57,6 +57,18 @@ uv sync
 | ![图 5 配送模式对比](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) | ![图 6 三维帕累托前沿](results/exp3_collaborative_and_vo/exp3_fig6_pareto_3d.png) |
 | **图 7：无人机静态与动态避障路径规划结果** | **图 8：VO 动态避障机制示意图（无底色，含 PPT 源文件）** |
 | ![图 7 静态与动态避障](results/exp3_collaborative_and_vo/exp3_fig7_avoidance_zoom.png) | ![图 8 VO动态避障机制](results/figures/fig8_vo_avoidance_mechanism.png) |
+
+---
+
+## 补充可视化图（实验扩展与底图对照）
+
+> 以下图件为本研究的扩展实验可视化与标准底图对照版本（独立于对标原论文的图 1 – 图 8 主图序列），可供答辩展示、附录补充或审稿回复使用。
+
+| **补充图 1：实验 1 模型精确验证（`n=6`，SCIP vs 改进 NSGA-II）** | **补充图 2：实验 2 消融与主流 MOEA 对比（`n=7, 12, 18`）** |
+| :---: | :---: |
+| ![实验 1 SCIP vs 改进 NSGA-II](results/exp1_scip_validation/exp1_scip_vs_nsga2_n6.png) | ![实验 2 消融与算法对比](results/exp2_ablation_and_moea/exp2_ablation_and_moea_plots.png) |
+| **补充图 3：香港七区 `n=21` 空-地协同配送最优权衡路径图** | **补充图 4：图 3 自然资源部标准底图对照版（`GS(2019)4342号`）** |
+| ![n=21 协同配送路径图](results/exp3_collaborative_and_vo/exp3_mnr_collaborative_routes_n21.png) | ![图 3 标准底图版](study_mnr_fig3_access_urgency.png) |
 
 ---
 
