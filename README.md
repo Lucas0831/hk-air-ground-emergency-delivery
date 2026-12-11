@@ -51,7 +51,7 @@ uv sync
 | **图 1：总体研究框架与技术路线图（去底色・全粗体，[`.vsdx`](results/submission_figures/fig1_research_framework.vsdx) / `.drawio`）** | **图 2：空-地协同配送机制示意图（去底色・全粗体，[`.vsdx`](results/submission_figures/fig2_collaborative_mechanism.vsdx) / `.pptx`）** |
 | :---: | :---: |
 | ![图 1 总体研究框架](results/figures/fig1_research_framework.png) | ![图 2 空-地协同配送机制](results/figures/fig2_collaborative_mechanism.png) |
-| **图 3：医疗可达性与需求紧迫性空间格局（纯白底版）** | **图 4：实验设计方案（去底色・全粗体，[`.vsdx`](results/submission_figures/fig4_experiment_design.vsdx) / `.drawio`）** |
+| **图 3：医疗可达性与需求紧迫性空间格局（纯白底版）** | **图 4：实验设计方案（浅色分组填充・全粗体，[`.vsdx`](results/submission_figures/fig4_experiment_design.vsdx) / `.drawio`）** |
 | ![图 3 医疗可达性与需求紧迫度](study_fig3_access_urgency_white.png) | ![图 4 实验设计方案](results/figures/fig4_experiment_design.png) |
 | **图 5：不同规模下各配送模式综合效能对比** | **图 6：三维目标空间帕累托前沿对比** |
 | ![图 5 配送模式对比](results/exp3_collaborative_and_vo/exp3_fig5_mode_comparison.png) | ![图 6 三维帕累托前沿](results/exp3_collaborative_and_vo/exp3_fig6_pareto_3d.png) |
