@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="drawio" version="26.0.0">
   <diagram name="图4-实验设计方案" id="fig4-hk2020-exp-design">
     <mxGraphModel dx="1240" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="920" math="0" shadow="0" background="#FFFFFF">
@@ -6,36 +5,36 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
-        <!-- Left Column Header -->
-        <mxCell id="left_hdr" value="&lt;b&gt;算法性能验证&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=2;fontFamily=Times New Roman,SimSun,serif;fontSize=17;fontColor=#1A1A1A;" vertex="1" parent="1">
+        
+        <mxCell id="left_hdr" value="&lt;b&gt;算法性能验证&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=2;fontFamily=Times New Roman,SimSun,serif;fontSize=17;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="20" y="20" width="520" height="40" as="geometry" />
         </mxCell>
 
-        <!-- Left Column Outer Dashed Container -->
+        
         <mxCell id="left_outer" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#4A5568;strokeWidth=1.4;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
           <mxGeometry x="20" y="70" width="520" height="830" as="geometry" />
         </mxCell>
 
-        <!-- Left Sub-block 1: Algorithm Convergence Validation -->
+        
         <mxCell id="l1_box" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#4E79A7;strokeWidth=1.2;dashed=1;dashPattern=4 3;" vertex="1" parent="left_outer">
           <mxGeometry x="20" y="20" width="480" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="l1_title" value="&lt;b&gt;算法收敛性验证&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E79A7;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="l1_box">
+        <mxCell id="l1_title" value="&lt;b&gt;算法收敛性验证&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4E79A7;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l1_box">
           <mxGeometry x="0" y="0" width="480" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l1_case" value="小规模真实算例 (&lt;i&gt;n&lt;/i&gt; = 6)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l1_box">
+        <mxCell id="l1_case" value="小规模真实算例 (&lt;i&gt;n&lt;/i&gt; = 6)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l1_box">
           <mxGeometry x="120" y="46" width="240" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="l1_alg1" value="改进 NSGA-II" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l1_box">
+        <mxCell id="l1_alg1" value="改进 NSGA-II" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l1_box">
           <mxGeometry x="20" y="114" width="180" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l1_vs" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="l1_box">
+        <mxCell id="l1_vs" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l1_box">
           <mxGeometry x="210" y="116" width="60" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="l1_alg2" value="SCIP 精确前沿" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l1_box">
+        <mxCell id="l1_alg2" value="SCIP 精确前沿" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l1_box">
           <mxGeometry x="280" y="114" width="180" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l1_goal" value="验证模型精确性、算法收敛精度与解集分布均匀性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l1_box">
+        <mxCell id="l1_goal" value="验证模型精确性、算法收敛精度与解集分布均匀性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l1_box">
           <mxGeometry x="20" y="190" width="440" height="42" as="geometry" />
         </mxCell>
         <mxCell id="l1_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="l1_box" source="l1_case" target="l1_alg1">
@@ -71,26 +70,26 @@
           </mxGeometry>
         </mxCell>
 
-        <!-- Left Sub-block 2: Ablation Experiment -->
+        
         <mxCell id="l2_box" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#2B6CB0;strokeWidth=1.2;dashed=1;dashPattern=4 3;" vertex="1" parent="left_outer">
           <mxGeometry x="20" y="290" width="480" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="l2_title" value="&lt;b&gt;改进算法消融实验&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="l2_box">
+        <mxCell id="l2_title" value="&lt;b&gt;改进算法消融实验&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l2_box">
           <mxGeometry x="0" y="0" width="480" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l2_case" value="多规模真实算例 (&lt;i&gt;n&lt;/i&gt; = 7, 12, 18)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l2_box">
+        <mxCell id="l2_case" value="多规模真实算例 (&lt;i&gt;n&lt;/i&gt; = 7, 12, 18)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l2_box">
           <mxGeometry x="100" y="46" width="280" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="l2_alg1" value="改进 NSGA-II" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l2_box">
+        <mxCell id="l2_alg1" value="改进 NSGA-II" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l2_box">
           <mxGeometry x="20" y="114" width="180" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l2_vs" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="l2_box">
+        <mxCell id="l2_vs" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l2_box">
           <mxGeometry x="210" y="116" width="60" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="l2_alg2" value="传统 NSGA-II 及单策略变体" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="l2_box">
+        <mxCell id="l2_alg2" value="传统 NSGA-II 及单策略变体" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=13;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l2_box">
           <mxGeometry x="280" y="114" width="180" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l2_goal" value="量化精英档案与定向变异双策略对算法性能的提升贡献" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l2_box">
+        <mxCell id="l2_goal" value="量化精英档案与定向变异双策略对算法性能的提升贡献" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l2_box">
           <mxGeometry x="20" y="190" width="440" height="42" as="geometry" />
         </mxCell>
         <mxCell id="l2_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="l2_box" source="l2_case" target="l2_alg1">
@@ -126,32 +125,32 @@
           </mxGeometry>
         </mxCell>
 
-        <!-- Left Sub-block 3: Multi-objective Algorithm Comparison -->
+        
         <mxCell id="l3_box" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#8C564B;strokeWidth=1.2;dashed=1;dashPattern=4 3;" vertex="1" parent="left_outer">
           <mxGeometry x="20" y="560" width="480" height="250" as="geometry" />
         </mxCell>
-        <mxCell id="l3_title" value="&lt;b&gt;多目标优化算法对比实验&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C564B;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_title" value="&lt;b&gt;多目标优化算法对比实验&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C564B;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="0" y="0" width="480" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l3_case" value="多规模真实算例 (&lt;i&gt;n&lt;/i&gt; = 7, 12, 18)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_case" value="多规模真实算例 (&lt;i&gt;n&lt;/i&gt; = 7, 12, 18)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="100" y="46" width="280" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="l3_alg1" value="改进 NSGA-II" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_alg1" value="改进 NSGA-II" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="20" y="114" width="120" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l3_vs1" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_vs1" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="142" y="116" width="36" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="l3_alg2" value="MOEA/D" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_alg2" value="MOEA/D" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="180" y="114" width="120" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l3_vs2" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_vs2" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="302" y="116" width="36" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="l3_alg3" value="SPEA2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_alg3" value="SPEA2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="340" y="114" width="120" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="l3_goal" value="验证改进算法在主流多目标优化算法中的综合竞争力" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="l3_box">
+        <mxCell id="l3_goal" value="验证改进算法在主流多目标优化算法中的综合竞争力" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="l3_box">
           <mxGeometry x="20" y="190" width="440" height="42" as="geometry" />
         </mxCell>
         <mxCell id="l3_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="l3_box" source="l3_case" target="l3_alg1">
@@ -193,54 +192,54 @@
           </mxGeometry>
         </mxCell>
 
-        <!-- Center Horizontal Transition Block Arrow -->
+        
         <mxCell id="mid_arrow" value="" style="shape=singleArrow;whiteSpace=wrap;html=1;arrowWidth=0.45;arrowSize=0.45;fillColor=#FFFFFF;strokeColor=#4A5568;strokeWidth=1.6;" vertex="1" parent="1">
           <mxGeometry x="555" y="450" width="50" height="70" as="geometry" />
         </mxCell>
 
-        <!-- Right Column Header -->
-        <mxCell id="right_hdr" value="&lt;b&gt;协同配送效能验证&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=2;fontFamily=Times New Roman,SimSun,serif;fontSize=17;fontColor=#1A1A1A;" vertex="1" parent="1">
+        
+        <mxCell id="right_hdr" value="&lt;b&gt;协同配送效能验证&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=2;fontFamily=Times New Roman,SimSun,serif;fontSize=17;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="620" y="20" width="600" height="40" as="geometry" />
         </mxCell>
 
-        <!-- Right Column Outer Dashed Container -->
+        
         <mxCell id="right_outer" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#4A5568;strokeWidth=1.4;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
           <mxGeometry x="620" y="70" width="600" height="830" as="geometry" />
         </mxCell>
 
-        <!-- Right Top Scenario Banner -->
-        <mxCell id="r_case" value="&lt;b&gt;香港七区真实城市场景多规模算例 (&lt;i&gt;n&lt;/i&gt; = 7, 14, 21)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="right_outer">
+        
+        <mxCell id="r_case" value="&lt;b&gt;香港七区真实城市场景多规模算例 (&lt;i&gt;n&lt;/i&gt; = 7, 14, 21)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="right_outer">
           <mxGeometry x="20" y="20" width="560" height="40" as="geometry" />
         </mxCell>
 
-        <!-- Downward Block Arrow 1 -->
+        
         <mxCell id="r_arr1" value="" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;arrowWidth=0.45;arrowSize=0.45;fillColor=#FFFFFF;strokeColor=#4A5568;strokeWidth=1.5;" vertex="1" parent="right_outer">
           <mxGeometry x="270" y="74" width="60" height="42" as="geometry" />
         </mxCell>
 
-        <!-- Right Sub-block 1: Integrated Delivery Strategy Evaluation -->
+        
         <mxCell id="r1_box" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#00796B;strokeWidth=1.2;dashed=1;dashPattern=4 3;" vertex="1" parent="right_outer">
           <mxGeometry x="20" y="130" width="560" height="270" as="geometry" />
         </mxCell>
-        <mxCell id="r1_title" value="&lt;b&gt;综合配送策略效能评估&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#00796B;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_title" value="&lt;b&gt;综合配送策略效能评估&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#00796B;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="0" y="0" width="560" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="r1_m1" value="纯卡车模式" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_m1" value="纯卡车模式" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="14" y="66" width="128" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="r1_vs1" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_vs1" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="144" y="77" width="30" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="r1_m2" value="协同配送 + 静态避障模式" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_m2" value="协同配送 + 静态避障模式" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="176" y="66" width="208" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="r1_vs2" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_vs2" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="386" y="77" width="30" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="r1_m3" value="单目标 GA 模式&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;(时间/成本/紧迫度最优)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=13;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_m3" value="单目标 GA 模式&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;(时间/成本/紧迫度最优)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=13;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="418" y="66" width="128" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="r1_goal" value="验证“协同配送 + 静态避障”模式在三目标优化与&lt;br&gt;硬时间窗履约方面的综合优越性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r1_box">
+        <mxCell id="r1_goal" value="验证“协同配送 + 静态避障”模式在三目标优化与&lt;br&gt;硬时间窗履约方面的综合优越性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r1_box">
           <mxGeometry x="60" y="186" width="440" height="54" as="geometry" />
         </mxCell>
         <mxCell id="r1_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="r1_box" source="r1_m1" target="r1_goal">
@@ -263,31 +262,31 @@
           </mxGeometry>
         </mxCell>
 
-        <!-- Downward Block Arrow 2 -->
+        
         <mxCell id="r_arr2" value="" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;arrowWidth=0.45;arrowSize=0.45;fillColor=#FFFFFF;strokeColor=#4A5568;strokeWidth=1.5;" vertex="1" parent="right_outer">
           <mxGeometry x="270" y="416" width="60" height="42" as="geometry" />
         </mxCell>
 
-        <!-- Right Sub-block 2: Dynamic Avoidance Cost Evaluation -->
+        
         <mxCell id="r2_box" value="" style="rounded=0;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.2;dashed=1;dashPattern=4 3;" vertex="1" parent="right_outer">
           <mxGeometry x="20" y="472" width="560" height="338" as="geometry" />
         </mxCell>
-        <mxCell id="r2_title" value="&lt;b&gt;动态避障代价评估&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="r2_box">
+        <mxCell id="r2_title" value="&lt;b&gt;动态避障代价评估&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r2_box">
           <mxGeometry x="0" y="0" width="560" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="r2_m1" value="协同配送 + 静态避障模式" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r2_box">
+        <mxCell id="r2_m1" value="协同配送 + 静态避障模式" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r2_box">
           <mxGeometry x="20" y="60" width="220" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="r2_vs" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;" vertex="1" parent="r2_box">
+        <mxCell id="r2_vs" value="&lt;b&gt;VS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Times New Roman,SimSun,serif;fontSize=15;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r2_box">
           <mxGeometry x="250" y="71" width="60" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="r2_m2" value="协同配送 + 复合避障模式&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;(A* 静态避障 + VO 动态避障)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r2_box">
+        <mxCell id="r2_m2" value="协同配送 + 复合避障模式&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;(A* 静态避障 + VO 动态避障)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r2_box">
           <mxGeometry x="320" y="60" width="220" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="r2_step1" value="量化动态避障的边际效应" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r2_box">
+        <mxCell id="r2_step1" value="量化动态避障的边际效应" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r2_box">
           <mxGeometry x="110" y="168" width="340" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="r2_goal" value="验证复合避障策略在真实高密度低空环境中的&lt;br&gt;可行性、经济性与鲁棒性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;" vertex="1" parent="r2_box">
+        <mxCell id="r2_goal" value="验证复合避障策略在真实高密度低空环境中的&lt;br&gt;可行性、经济性与鲁棒性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.2;fontFamily=Times New Roman,SimSun,serif;fontSize=14;fontColor=#1A1A1A;fontStyle=1;" vertex="1" parent="r2_box">
           <mxGeometry x="60" y="250" width="440" height="58" as="geometry" />
         </mxCell>
         <mxCell id="r2_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="r2_box" source="r2_m1" target="r2_step1">
